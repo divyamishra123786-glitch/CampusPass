@@ -436,6 +436,21 @@ textarea {
   color: var(--text-primary);
 }
 
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.85rem;
+  }
+
+  .form-card {
+    padding: 1.35rem 1rem;
+    margin: 1rem auto;
+  }
+
+  .navbar-inner {
+    gap: 0.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
