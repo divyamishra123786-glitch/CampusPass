@@ -1,15 +1,52 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 const { getConfig } = require('./config');
 const { csrfProtection } = require('./middleware/csrf');
+const { notFoundHandler, errorHandler } = require('./middleware/errors');
 const { createAuthRouter } = require('./routes/auth');
+
+function createDefaultAuthLimiter() {
+  return rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (_req, res) => {
+      res.status(429).json({
+        error: {
+          code: 'RATE_LIMITED',
+          message: 'Too many authentication attempts. Please try again in 15 minutes.',
+        },
+      });
+    },
+  });
+}
 
 function createApp(options = {}) {
   const config = getConfig({ requireDb: options.requireDb ?? false });
   const app = express();
 
   app.set('trust proxy', config.trustProxy);
+
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: ["'self'"],
+          styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+          fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+          imgSrc: ["'self'", 'data:'],
+          connectSrc: ["'self'"],
+          objectSrc: ["'none'"],
+          frameAncestors: ["'none'"],
+        },
+      },
+    })
+  );
 
   app.use(express.json({ limit: '10kb' }));
   app.use(cookieParser());
@@ -23,8 +60,14 @@ function createApp(options = {}) {
     });
   });
 
+  const authLimiter =
+    options.authLimiter !== undefined ? options.authLimiter : createDefaultAuthLimiter();
+
   app.use('/api', csrfProtection);
-  app.use('/api/auth', createAuthRouter({ authLimiter: options.authLimiter }));
+  app.use('/api/auth', createAuthRouter({ authLimiter }));
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
 
   return app;
 }
