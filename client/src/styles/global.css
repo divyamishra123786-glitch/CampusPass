@@ -315,7 +315,7 @@ textarea {
 
 /* Offline banner */
 .offline-banner {
-  background: var(--accent-magenta);
+  background: #c81e6e;
   color: #ffffff;
   text-align: center;
   padding: 0.55rem 1rem;

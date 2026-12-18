@@ -288,7 +288,7 @@ export function OrganizerPage() {
                             width={maxBarWidth}
                             height="18"
                             rx="5"
-                            fill="rgba(255,255,255,0.08)"
+                            fill="var(--bg-input)"
                             stroke="var(--border-strong)"
                           />
                           <rect
