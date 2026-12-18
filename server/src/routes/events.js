@@ -1,5 +1,6 @@
 const express = require('express');
 const { Event } = require('../models/Event');
+const { Registration } = require('../models/Registration');
 const { validate } = require('../middleware/validate');
 const { requireAuth, optionalAuth, requireRole } = require('../middleware/auth');
 const {
@@ -179,6 +180,8 @@ function createEventsRouter() {
         if (!event) {
           return next(new AppError(404, 'EVENT_NOT_FOUND', 'Event not found'));
         }
+
+        await Registration.deleteMany({ event: event._id });
 
         return res.status(200).json({ ok: true });
       } catch (err) {
