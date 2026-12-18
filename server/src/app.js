@@ -1,3 +1,5 @@
+const path = require('path');
+const fs = require('fs');
 const express = require('express');
 const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
@@ -9,6 +11,7 @@ const { notFoundHandler, errorHandler } = require('./middleware/errors');
 const { createAuthRouter } = require('./routes/auth');
 const { createEventsRouter } = require('./routes/events');
 const { createRegistrationsRouter } = require('./routes/registrations');
+const { createOrganizerRouter } = require('./routes/organizer');
 
 function createDefaultAuthLimiter() {
   return rateLimit({
@@ -69,6 +72,20 @@ function createApp(options = {}) {
   app.use('/api/auth', createAuthRouter({ authLimiter }));
   app.use('/api/events', createEventsRouter());
   app.use('/api', createRegistrationsRouter());
+  app.use('/api/organizer', createOrganizerRouter());
+
+  if (config.isProd) {
+    const clientDist = path.resolve(__dirname, '../../client/dist');
+    if (fs.existsSync(clientDist)) {
+      app.use(express.static(clientDist));
+      app.get('*', (req, res, next) => {
+        if (req.path.startsWith('/api') || req.path === '/health') {
+          return next();
+        }
+        return res.sendFile(path.join(clientDist, 'index.html'));
+      });
+    }
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);
