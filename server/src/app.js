@@ -7,6 +7,7 @@ const { getConfig } = require('./config');
 const { csrfProtection } = require('./middleware/csrf');
 const { notFoundHandler, errorHandler } = require('./middleware/errors');
 const { createAuthRouter } = require('./routes/auth');
+const { createEventsRouter } = require('./routes/events');
 
 function createDefaultAuthLimiter() {
   return rateLimit({
@@ -65,6 +66,7 @@ function createApp(options = {}) {
 
   app.use('/api', csrfProtection);
   app.use('/api/auth', createAuthRouter({ authLimiter }));
+  app.use('/api/events', createEventsRouter());
 
   app.use(notFoundHandler);
   app.use(errorHandler);
