@@ -14,7 +14,7 @@ export function AuthProvider({ children }) {
       setUser(data.user);
       setApiOffline(false);
     } catch (err) {
-      if (err.status === 0) {
+      if (err.status === 0 || err.code === 'API_UNAVAILABLE') {
         setApiOffline(true);
       } else {
         setApiOffline(false);

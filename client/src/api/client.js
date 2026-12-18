@@ -45,8 +45,13 @@ async function request(path, options = {}) {
   const data = contentType.includes('application/json') ? await response.json() : null;
 
   if (!response.ok) {
-    const code = data?.error?.code || 'REQUEST_FAILED';
-    const message = data?.error?.message || `Request failed (${response.status})`;
+    const isProxyDown = !data && [500, 502, 503, 504].includes(response.status);
+    const code = data?.error?.code || (isProxyDown ? 'API_UNAVAILABLE' : 'REQUEST_FAILED');
+    const message =
+      data?.error?.message ||
+      (isProxyDown
+        ? 'Cannot reach the API server. Make sure the backend is running on port 3000.'
+        : `Request failed (${response.status})`);
     throw new ApiError(response.status, code, message);
   }
 
