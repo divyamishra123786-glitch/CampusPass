@@ -1,0 +1,287 @@
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.ticket-link {
+  text-decoration: none;
+  display: flex;
+}
+
+.ticket-card {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  background: transparent;
+  color: var(--ticket-ink);
+  border-radius: var(--radius-md);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ticket-link:hover .ticket-card,
+.ticket-card.interactive:hover {
+  transform: rotate(-1deg) translateY(-3px);
+}
+
+.ticket-main {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--ticket-bg);
+  padding: 1.15rem 1.25rem 1.15rem 1.4rem;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  box-shadow: var(--shadow-ticket);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  overflow: hidden;
+}
+
+/* Event accent stripe */
+.ticket-main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  background: var(--event-accent, var(--accent-saffron));
+}
+
+/* Left edge notch */
+.ticket-main::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-base);
+  transform: translateY(-50%);
+}
+
+.ticket-stub {
+  position: relative;
+  flex: 0 0 112px;
+  background: var(--ticket-stub);
+  color: var(--ticket-stub-ink);
+  padding: 1rem 0.75rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  border-left: 2px dashed var(--ticket-perf);
+  box-shadow: var(--shadow-ticket);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-align: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Right edge notch */
+.ticket-stub::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-base);
+  transform: translateY(-50%);
+}
+
+/* Stub tear on hover */
+.ticket-link:hover .ticket-stub,
+.ticket-card.interactive:hover .ticket-stub,
+.ticket-stub:hover {
+  transform: translateX(4px) rotate(1.5deg);
+}
+
+.ticket-stub.with-qr {
+  flex: 0 0 132px;
+  background: var(--ticket-bg);
+  border-left: 2px dashed var(--ticket-perf);
+}
+
+.ticket-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ticket-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ticket-ink);
+  background: rgba(42, 27, 61, 0.08);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-dot.full {
+  background: var(--accent-magenta);
+}
+
+.ticket-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.18;
+  color: var(--ticket-ink);
+  margin: 0;
+  word-break: break-word;
+}
+
+.ticket-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+  color: var(--ticket-muted);
+}
+
+.ticket-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ticket-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(42, 27, 61, 0.1);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ticket-seats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ticket-stub-date {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.ticket-stub-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.ticket-code-mono {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ticket-ink);
+  background: rgba(42, 27, 61, 0.07);
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+}
+
+.ticket-qr-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Printed animation on successful registration */
+.ticket-printed-slot {
+  overflow: hidden;
+  padding: 0.5rem 0;
+}
+
+.ticket-printed {
+  animation: ticket-print-slide 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ticket-print-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stack stub below main body on phones */
+@media (max-width: 639px) {
+  .ticket-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-card {
+    flex-direction: column;
+  }
+
+  .ticket-main {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    padding: 1rem 1rem 1rem 1.25rem;
+  }
+
+  .ticket-main::after {
+    display: none;
+  }
+
+  .ticket-stub,
+  .ticket-stub.with-qr {
+    flex: none;
+    width: 100%;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    border-left: none;
+    border-top: 2px dashed var(--ticket-perf);
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.85rem 1.15rem;
+  }
+
+  .ticket-stub::after {
+    display: none;
+  }
+
+  .ticket-stub-date {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .ticket-link:hover .ticket-stub,
+  .ticket-card.interactive:hover .ticket-stub,
+  .ticket-stub:hover {
+    transform: translateY(3px);
+  }
+}
