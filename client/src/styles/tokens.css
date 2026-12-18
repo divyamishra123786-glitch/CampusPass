@@ -1,0 +1,68 @@
+:root,
+[data-theme='dark'] {
+  --bg-base: #1b1230;
+  --bg-glow: radial-gradient(circle at 20% 0%, rgba(255, 159, 28, 0.12), transparent 52%),
+    radial-gradient(circle at 85% 15%, rgba(232, 63, 139, 0.1), transparent 48%);
+  --bg-surface: #26194a;
+  --bg-surface-hover: #2f2059;
+  --bg-input: #1f1438;
+  --text-primary: #f6efe2;
+  --text-muted: #b8aed0;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --ticket-bg: #fff1d6;
+  --ticket-ink: #2a1b3d;
+  --ticket-muted: #5e4b75;
+  --ticket-stub: #ff9f1c;
+  --ticket-stub-ink: #2a1b3d;
+  --ticket-perf: rgba(42, 27, 61, 0.28);
+
+  --accent-saffron: #ff9f1c;
+  --accent-saffron-text: #ff9f1c;
+  --accent-magenta: #e83f8b;
+  --accent-teal: #2ec4b6;
+  --accent-danger: #ff6b6b;
+
+  --shadow-ticket: 0 10px 26px rgba(9, 4, 20, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --shadow-surface: 0 8px 24px rgba(9, 4, 20, 0.3);
+}
+
+[data-theme='light'] {
+  --bg-base: #fbf3e6;
+  --bg-glow: radial-gradient(circle at 18% 0%, rgba(255, 159, 28, 0.14), transparent 50%),
+    radial-gradient(circle at 85% 12%, rgba(232, 63, 139, 0.08), transparent 45%);
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f5ead7;
+  --bg-input: #ffffff;
+  --text-primary: #2a1b3d;
+  --text-muted: #5c4c73;
+  --border-subtle: rgba(42, 27, 61, 0.12);
+  --border-strong: rgba(42, 27, 61, 0.26);
+
+  --ticket-bg: #ffffff;
+  --ticket-ink: #2a1b3d;
+  --ticket-muted: #5c4c73;
+  --ticket-stub: #ff9f1c;
+  --ticket-stub-ink: #2a1b3d;
+  --ticket-perf: rgba(42, 27, 61, 0.22);
+
+  --accent-saffron: #ff9f1c;
+  --accent-saffron-text: #9c5300;
+  --accent-magenta: #c81e6e;
+  --accent-teal: #0f766e;
+  --accent-danger: #c81e3a;
+
+  --shadow-ticket: 0 8px 22px rgba(42, 27, 61, 0.1), 0 1px 3px rgba(42, 27, 61, 0.08);
+  --shadow-surface: 0 4px 16px rgba(42, 27, 61, 0.08);
+}
+
+:root {
+  --font-display: 'Syne', system-ui, -apple-system, sans-serif;
+  --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
